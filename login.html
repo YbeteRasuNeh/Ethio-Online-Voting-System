@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethio Online Voting - Login & Register</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login-style.css">
+
+</head>
+
+<body class="login-page">
+    <header class="login-header">
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <div class="login-type-selector">
+            <button id="voter-toggle" class="active">Voter Login</button>
+            <button id="admin-toggle">Admin Login</button>
+        </div>
+        <!-- VOTER LOGIN BOX -->
+        <div class="form-box login voter-form" id="voter-login-box" style="display: block;">
+            <h2>Voter Login</h2>
+            <div class="form-message" id="voter-login-message"></div>
+            <p class="toggle-text">Don't have an account? <a href="#" id="show-register-link">Sign Up</a></p>
+            <p class="toggle-text">Forgot your password? <a href="#" id="show-forgot-password-link">Reset Password</a></p>
+            <form id="voter-login-form" action="api/login.php" method="POST">
+                <label>Phone Number</label>
+                <input type="tel" id="voter-phone" name="phone" required>
+                <label>Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="voter-password" name="password" required>
+                    <button type="button" id="toggle-voter-password">👁️</button>
+                </div>
+                <button type="submit">Sign In as Voter</button>
+            </form>
+        </div>
+        <!-- FORGOT PASSWORD BOX -->
+        <div class="form-box forgot-password" id="forgot-password-box" style="display: none;">
+            <h2>Reset Password</h2>
+            <div class="form-message" id="forgot-password-message"></div>
+            <p class="toggle-text">Back to <a href="#" id="show-voter-login-from-forgot-link">Voter Login</a></p>
+            <form id="forgot-password-form">
+                <label>Phone Number</label>
+                <input type="tel" id="forgot-password-phone" name="phone" required>
+                <button type="submit">Request Password Reset</button>
+            </form>
+        </div>
+        <!-- ADMIN LOGIN BOX -->
+        <div class="form-box login admin-form" id="admin-login-box" style="display: none;">
+            <h2>Admin Login</h2>
+            <div class="form-message" id="admin-login-message"></div>
+            <form id="admin-login-form" action="api/admin_login.php" method="POST">
+                <label>Username</label>
+                <input type="text" id="admin-username" name="username" required>
+                <label>Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="admin-password" name="password" required>
+                    <button type="button" id="toggle-admin-password">👁️</button>
+                </div>
+                <button type="submit">Sign In as Admin</button>
+            </form>
+        </div>
+        <!-- REGISTER BOX (For Voters Only) -->
+        <div class="form-box register" id="register-box" style="display: none;">
+            <h2>Register as a Voter</h2>
+            <div class="form-message" id="register-message"></div>
+            <p class="toggle-text">Already have an account? <a href="#" id="show-voter-login-link">Sign In as Voter</a></p>
+            <form id="register-form">
+                <label>First Name</label>
+                <input type="text" id="register-firstname" name="first_name" required>
+                <label>Last Name</label>
+                <input type="text" id="register-lastname" name="last_name" required>
+                <label>Grandfather's Name</label>
+                <input type="text" id="register-grandfname" name="grandfather_name" required>
+                <label>Phone Number</label>
+                <input type="tel" id="register-phone" name="phone" required>
+                <label>National ID / FAN Number</label>
+                <input type="text" id="register-fan" name="fan" required pattern="\d{16}" maxlength="16" title="Please enter exactly 16 digits for your National ID.">
+                <label>Date of Birth</label>
+                <input type="date" id="register-dob" name="dob" required>
+                <label>Gender</label>
+                <div class="gender-options">
+                    <label><input type="radio" name="gender" value="male" required> Male</label>
+                    <label><input type="radio" name="gender" value="female"> Female</label>
+                </div>
+                <label>Region</label>
+                <select id="register-region" name="region" required>
+    <option value="" disabled selected>Select your region</option>
+    <option value="Addis ababa">Addis ababa</option>
+    <option value="Amhara">Amhara</option>
+    <option value="Oromia">Oromia</option>
+    <option value="South Nation Nationalities">South Nation Nationalities</option>
+    <option value="Benishangul Gumuz">Benishangul Gumuz</option>
+    <option value="Afar">Afar</option>
+    <option value="Tigray">Tigray</option>
+    <option value="Gambela">Gambela</option>
+    <option value="Harari">Harari</option>
+    <option value="Sidama">Sidama</option>
+    <option value="Dire Dawa">Dire Dawa</option>
+    <option value="Somali">Somali</option>
+</select>
+
+                <label>Woreda</label>
+                <input type="text" id="register-woreda" name="woreda" required>
+                <label>Kebele</label>
+                <input type="text" id="register-kebele" name="kebele" required>
+                <label>City</label>
+                <input type="text" id="register-city" name="city" required>
+                <label>Upload Your Photo</label>
+                <input type="file" id="register-photo" name="photo" accept="image/*" required>
+                <label>Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="register-password" name="password" required>
+                    <button type="button" id="toggle-register-password">👁️</button>
+                </div>
+                <div id="password-strength-meter">
+                    <ul>
+                        <li id="length-req" class="invalid">At least 8 characters</li>
+                        <li id="upper-req" class="invalid">One uppercase letter (A-Z)</li>
+                        <li id="lower-req" class="invalid">One lowercase letter (a-z)</li>
+                        <li id="num-req" class="invalid">One number (0-9)</li>
+                    </ul>
+                </div>
+                <label>Confirm Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="confirm-password" required>
+                    <button type="button" id="toggle-confirm-password">👁️</button>
+                </div>
+                <button type="submit">Sign Up</button>
+            </form>
+        </div>
+    </div>
+    <script src="login-script.js"></script>
+</body>
+
+</html>

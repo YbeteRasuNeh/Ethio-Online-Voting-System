@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethio Online Voting System - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+</head>
+
+<body style="background: url('image/bg-home.jpg') no-repeat center center fixed; background-size: cover; min-height: 100vh;">
+
+
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">
+                <img src="image/LOGO.jpg" alt="NEBE Logo">
+                <span>Ethio Online Voting System</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active" data-translate-key="nav_home">Home</a></li>
+                <li><a href="how-to-vote.html" data-translate-key="nav_how_to_vote">How to Vote</a></li>
+                <li><a href="candidates.html" data-translate-key="nav_candidates">Candidates</a></li>
+                <li><a href="results.html" data-translate-key="nav_results">Results</a></li>
+                <li><a href="faq.html" data-translate-key="nav_faq">FAQ / Help</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="language-switcher">
+                    <button><i class="fas fa-globe"></i> English <i class="fas fa-caret-down"></i></button>
+                    <div class="language-dropdown">
+                        <a href="#" onclick="changeLanguage('en')">English</a>
+                        <a href="#" onclick="changeLanguage('am')">አማርኛ</a>
+                        <a href="#" onclick="changeLanguage('om')">Afaan Oromoo</a>
+                    </div>
+                </div>
+                <a href="login.html" class="btn btn-primary" data-translate-key="login_button">Login</a>
+            </div>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content container">
+                <h1 data-translate-key="hero_title">Your Voice, Your Future. Vote Securely Online.</h1>
+                <p class="sub-headline" data-translate-key="hero_subtitle">The official and secure platform for all eligible Ethiopian citizens to cast their vote from anywhere.</p>
+                <a href="login.html" class="btn btn-cta" data-translate-key="vote_now_button">VOTE NOW</a>
+                <p class="security-assurance">
+                    <i class="fas fa-lock"></i>
+                    <span data-translate-key="security_assurance">Your vote is private, secure, and encrypted.</span>
+                </p>
+            </div>
+        </section>
+
+        <section class="features container">
+            <div class="feature-item">
+                <i class="fas fa-shield-halved"></i>
+                <h3 data-translate-key="feature_secure_title">Secure & Private</h3>
+                <p data-translate-key="feature_secure_desc">Built with end-to-end encryption to protect your identity and your vote.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-universal-access"></i>
+                <h3 data-translate-key="feature_accessible_title">Accessible to All</h3>
+                <p data-translate-key="feature_accessible_desc">Vote from any device. Designed for everyone, including voters with disabilities.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-chart-bar"></i>
+                <h3 data-translate-key="feature_transparent_title">Transparent Results</h3>
+                <p data-translate-key="feature_transparent_desc">View real-time, auditable election results as published by the NEBE.</p>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <div class="container">
+                <h2 data-translate-key="how_it_works_title">How It Works in 3 Simple Steps</h2>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-icon"><i class="fas fa-id-card"></i></div>
+                        <h3 data-translate-key="step1_title">1. Verify Your Identity</h3>
+                        <p data-translate-key="step1_desc">Log in securely using your National ID and a one-time password (OTP) sent to your phone.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon"><i class="fas fa-vote-yea"></i></div>
+                        <h3 data-translate-key="step2_title">2. View Candidates & Vote</h3>
+                        <p data-translate-key="step2_desc">Review the candidates for your constituency and make your choice with a simple click.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon"><i class="fas fa-check-circle"></i></div>
+                        <h3 data-translate-key="step3_title">3. Confirm & Get Receipt</h3>
+                        <p data-translate-key="step3_desc">Confirm your selection and receive a secure, anonymous digital receipt for your records.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="countdown-section">
+            <div class="container">
+                <h2 data-translate-key="countdown_title">Voting Period Ends In:</h2>
+                <div class="countdown-timer">
+                    <div class="timer-unit"><span class="number">15</span><span class="label" data-translate-key="timer_days">Days</span></div>
+                    <div class="timer-unit"><span class="number">10</span><span class="label" data-translate-key="timer_hours">Hours</span></div>
+                    <div class="timer-unit"><span class="number">45</span><span class="label" data-translate-key="timer_minutes">Minutes</span></div>
+                    <div class="timer-unit"><span class="number">22</span><span class="label" data-translate-key="timer_seconds">Seconds</span></div>
+                </div>
+                <div class="action-buttons">
+                    <a href="#" class="btn btn-secondary" data-translate-key="check_status_button">Check My Registration Status</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 data-translate-key="footer_our_development_team">Our Development Team</h4>
+                    <div class="team-members">
+                        <div class="team-member">
+                            <img src="image/Nati.jpg" alt="Natnael Gezahegn" class="team-photo">
+                            <div class="team-info">
+                                <p class="team-name">Natnael Gezahegn</p>
+                                <a href="mailto:natnaelgezahegn76@gmail.com" class="team-email">natnaelgezahegn76@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <img src="image/bbt.jpg" alt="Betelhem Beshah" class="team-photo">
+                            <div class="team-info">
+                                <p class="team-name">Bethlehem Beshah</p>
+                                <a href="mailto:betybeshah7@gmail.com" class="team-email">betybeshah7@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <img src="image/Fire.jpg" alt="Firehiwot Tesfaye" class="team-photo">
+                            <div class="team-info">
+                                <p class="team-name">Firehiwot Tesfaye</p>
+                                <a href="mailto:tesfayefirehiwot41@gmail.com" class="team-email">tesfayefirehiwot41@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 data-translate-key="footer_quick_links">Quick Links</h4>
+                    <ul>
+                        <li><a href="how-to-vote.html" data-translate-key="nav_how_to_vote">How to Vote</a></li>
+                        <li><a href="faq.html" data-translate-key="nav_faq">faq/help</a></li>
+                        <li><a href="candidates.html" data-translate-key="nav_candidates">View Candidates</a></li>
+                        <li><a href="results.html" data-translate-key="nav_results">See Results</a></li>
+                        <li><a href="faq.html" data-translate-key="footer_contact_support">Contact Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-translate-key="footer_legal_resources">Legal & Resources</h4>
+                    <ul>
+                        <li><a href="#" data-translate-key="footer_privacy_policy">Privacy Policy</a></li>
+                        <li><a href="#" data-translate-key="footer_terms_service">Terms of Service</a></li>
+                        <li><a href="#">Legal Compliance (Appendix 3)</a></li>
+                        <li><a href="#">Risk Analysis (Appendix 4)</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-translate-key="footer_contact_us">Contact Us</h4>
+                    <ul>
+                        <li><a href="#">National Election Board of Ethiopia (NEBE)</a></li>
+                        <li><a href="#">Email: support@nebe.gov.et</a></li>
+                        <li><a href="#">Phone: 8888</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-partners">
+                <div class="company-info">
+                    <h4 data-translate-key="footer_kukunet_digital">Kukunet Digital</h4>
+                    <img src="image/KUKUNET digital-logo.png" alt="Kukunet Digital" class="company-logo">
+                    <a href="mailto:kukunetfamily@gmail.com" class="company-email">kukunetfamily@gmail.com</a>
+                </div>
+                <div class="university-info">
+                    <h4 data-translate-key="footer_debre_berhan_university">Debre Berhan University</h4>
+                    <img src="image/debre berhan university-logo.jfif" alt="Debre Berhan University" class="university-logo">
+                </div>
+            </div>
+        </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-translate-key="footer_copyright">© 2025 National Election Board of Ethiopia. All Rights Reserved.</p>
+        </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script src="language.js"></script>
+</body>
+
+</html>

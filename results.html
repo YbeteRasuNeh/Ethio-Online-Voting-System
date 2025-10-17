@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethio Online Voting - Election Results</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .results-container {
+            max-width: 1200px;
+            margin: auto;
+        }
+        
+        .status-notice {
+            text-align: center;
+            background-color: #e7f3fe;
+            color: #0c5460;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .filters label {
+            font-weight: bold;
+            margin-right: 0.5rem;
+            align-self: center;
+        }
+        
+        .filters select,
+        .filters .btn-group button {
+            padding: 0.75rem 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #fff;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-group button.active {
+            background-color: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .winner-card {
+            background: linear-gradient(135deg, #ffd700, #ffc107);
+            color: #333;
+            padding: 2.5rem;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .winner-card h2 {
+            color: #0D47A1;
+            margin-top: 0;
+            font-size: 2.5rem;
+        }
+        
+        .winner-card .candidate-name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+        
+        .winner-card .party-name {
+            font-size: 1.2rem;
+        }
+        
+        .winner-card .vote-count {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+        
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .chart-container {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.07);
+            height: 450px;
+            position: relative;
+        }
+        
+        .results-table-container h2 {
+            text-align: center;
+        }
+        
+        .table-wrapper {
+            max-height: 600px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th,
+        td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        thead th {
+            background-color: #f8f9fa;
+            position: sticky;
+            top: 0;
+        }
+        
+        .party-logo {
+            width: 24px;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+        
+        .regional-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .region-card {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .region-card h3 {
+            margin-top: 0;
+            color: #0D47A1;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 0.75rem;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .stat-item .value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #0D47A1;
+        }
+        
+        .stat-item .label {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        .full-width-chart {
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo"><img src="image/LOGO.jpg" alt="NEBE Logo"><span>Ethio Online Voting System</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" data-translate-key="nav_home">Home</a></li>
+                <li><a href="faq.html" data-translate-key="nav_how_to_vote">How to Vote</a></li>
+                <li><a href="candidates.html" data-translate-key="nav_candidates">Candidates</a></li>
+                <li><a href="results.html" class="active" data-translate-key="nav_results">Results</a></li>
+                <li><a href="faq.html" data-translate-key="nav_faq">FAQ / Help</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="language-switcher">
+                    <button><i class="fas fa-globe"></i> <span data-translate-key="lang_button">English</span> <i class="fas fa-caret-down"></i></button>
+                    <div class="language-dropdown">
+                        <a href="#" onclick="changeLanguage('en')">English</a>
+                        <a href="#" onclick="changeLanguage('am')">አማርኛ</a>
+                        <a href="#" onclick="changeLanguage('om')">Afaan Oromoo</a>
+                    </div>
+                </div>
+                <a href="login.html" class="btn btn-primary" data-translate-key="login_button">Login</a>
+            </div>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+        </nav>
+    </header>
+
+    <main class="page-container">
+        <div class="page-header">
+            <h1 data-translate-key="results_title">Official Election Results</h1>
+        </div>
+        <div class="results-container" id="results-content" style="display:none;">
+            <div class="filters">
+                <label for="region-filter" data-translate-key="filter_region">Filter by Region:</label>
+                <select id="region-filter">
+                    <option value="overall" data-translate-key="all_regions">All Regions</option>
+                </select>
+                <label data-translate-key="filter_demographics">View Demographics:</label>
+                <div class="btn-group" id="demographic-filter">
+                    <button data-filter="none" class="active" data-translate-key="overall">Overall View</button>
+                    <button data-filter="gender" data-translate-key="gender">By Gender</button>
+                    <button data-filter="age" data-translate-key="age_group">By Age</button>
+                </div>
+            </div>
+            <div id="winner-card-container" class="winner-card" style="display:none;">
+                <h2 data-translate-key="election_winner">🎉 Election Winner 🎉</h2>
+                <p id="winner-name" class="candidate-name">Candidate Name</p>
+                <p id="winner-party" class="party-name">Political Party</p>
+                <div id="winner-votes" class="vote-count">0 Votes</div>
+            </div>
+            <div id="regional-breakdown-container">
+                <h2 data-translate-key="regional_breakdown">Regional Breakdown</h2>
+                <div class="regional-stats" id="regional-stats-grid">
+                </div>
+
+                <div class="chart-container full-width-chart">
+                    <h2 data-translate-key="votes_by_region">Votes by Region</h2>
+                    <canvas id="regionalChart"></canvas>
+                </div>
+            </div>
+
+            <div class="results-table-container">
+                <h2 data-translate-key="results_summary">Results Summary</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th data-translate-key="candidate">Candidate</th>
+                                <th data-translate-key="party">Party</th>
+                                <th data-translate-key="votes">Votes</th>
+                                <th data-translate-key="percentage">Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="chart-grid">
+                <div class="chart-container" id="overall-chart-container">
+                    <h2 data-translate-key="vote_distribution">Vote Distribution</h2>
+                    <canvas id="resultsChart"></canvas>
+                </div>
+                <div class="chart-container" id="demographics-chart-container" style="display: none;">
+                    <h2 id="demographics-chart-title">Demographics</h2>
+                    <canvas id="demographicsChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div id="notice-loading" class="status-notice">
+            <p data-translate-key="loading_results">Loading results...</p>
+        </div>
+        <div id="notice-not-finished" class="status-notice" style="display:none;">
+            <h2 data-translate-key="results_pending_title">Results Pending</h2>
+            <p data-translate-key="results_pending_desc">Final results will be published here once the voting period is over and votes are tallied.</p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="language.js"></script>
+    <script src="results-script.js"></script>
+</body>
+
+</html>

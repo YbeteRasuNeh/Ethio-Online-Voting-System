@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethio Online Voting - Ballot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans', 'Noto Sans Ethiopic', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9fc;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: #1a237e;
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .logo span {
+            margin-left: 10px;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-profile span {
+            font-weight: 500;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background-color: #1a237e;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0d1a5c;
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        
+        .btn-cta {
+            background-color: #28a745;
+            color: white;
+            padding: 12px 24px;
+            font-size: 1.1rem;
+        }
+        
+        .btn-cta:hover {
+            background-color: #218838;
+        }
+        
+        main {
+            padding: 2rem 0;
+            min-height: calc(100vh - 180px);
+        }
+        
+        .ballot-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        h1 {
+            color: #1a237e;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .ballot-container>p {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #6c757d;
+        }
+        
+        .candidate-option {
+            display: flex;
+            align-items: center;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+        
+        .candidate-option:hover {
+            border-color: #1a237e;
+            background-color: #f8f9fa;
+        }
+        
+        .candidate-option input[type="radio"] {
+            margin-right: 1.5rem;
+            transform: scale(1.5);
+            accent-color: #1a237e;
+        }
+        
+        .candidate-option.selected-label {
+            border-color: #28a745;
+            background-color: #e9f5ec;
+        }
+        
+        .candidate-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+        
+        .candidate-details {
+            display: flex;
+            align-items: center;
+        }
+        
+        .candidate-photo-ballot {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1.5rem;
+            border: 2px solid #e9ecef;
+        }
+        
+        .party-logo {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+            margin-right: 10px;
+            border-radius: 50%;
+            background: #f8f9fa;
+            padding: 3px;
+        }
+        
+        .candidate-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1a237e;
+        }
+        
+        .party-name {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+        
+        .ballot-actions {
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        .ballot-actions button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+        
+        .modal-content h2 {
+            color: #1a237e;
+            margin-bottom: 1.5rem;
+        }
+        
+        .selected-candidate-name {
+            font-size: 1.4rem;
+            color: #28a745;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .modal-actions {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .candidate-option {
+                flex-direction: column;
+                text-align: center;
+                padding: 1rem;
+            }
+            .candidate-info {
+                flex-direction: column;
+            }
+            .candidate-details {
+                flex-direction: column;
+                margin-bottom: 1rem;
+            }
+            .candidate-photo-ballot {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+            .modal-actions {
+                flex-direction: column;
+            }
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .user-profile {
+                margin-top: 15px;
+            }
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, .3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">
+                <div style="width: 40px; height: 40px; background: #ffeb3b; border-radius: 50%; display: flex; justify-content: center; align-items: center;">
+                    <span style="color: #1a237e; font-weight: bold;">EVS</span>
+                </div>
+                <span>Ethio Online Voting System</span>
+            </a>
+            <div class="user-profile">
+                <span>Welcome, Voter</span>
+                <a href="api/logout.php" class="btn btn-secondary">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="ballot-container">
+            <h1>Ballot for Your Constituency</h1>
+            <p><i class="fas fa-lock"></i> Your vote is anonymous and secure.</p>
+
+            <form id="ballot-form">
+                <div class="candidates-list">
+                    <p style="text-align: center; padding: 2rem;">
+                        <i class="fas fa-spinner fa-spin"></i> Loading candidates...
+                    </p>
+                </div>
+
+                <div class="ballot-actions">
+                    <button type="button" id="review-vote-btn" class="btn btn-cta" disabled>
+                        <i class="fas fa-check-circle"></i> Review My Vote
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmation-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Confirm Your Vote</h2>
+            <p>You have selected:</p>
+            <div class="selected-candidate-name">
+                <strong id="selected-candidate-text">Candidate Name Here</strong>
+            </div>
+            <p>This action is final and cannot be undone.</p>
+
+            <div class="modal-actions">
+                <button id="cancel-btn" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Go Back & Change
+                </button>
+                <button id="confirm-vote-btn" class="btn btn-primary">
+                    <i class="fas fa-check"></i> Confirm & Submit Vote
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const candidatesListDiv = document.querySelector('.candidates-list');
+            const ballotForm = document.getElementById('ballot-form');
+            const reviewBtn = document.getElementById('review-vote-btn');
+            const modal = document.getElementById('confirmation-modal');
+            const cancelBtn = document.getElementById('cancel-btn');
+            const confirmBtn = document.getElementById('confirm-vote-btn');
+            const selectedCandidateEl = document.getElementById('selected-candidate-text'); // Corrected selector
+            const welcomeUserSpan = document.querySelector('.user-profile span'); // To update welcome message
+
+            let selectedCandidateName = '';
+            let selectedCandidateId = null;
+
+            // --- New/Modified function to handle election and voter status ---
+            async function initializeBallot() {
+                try {
+                    // Update welcome message
+                    const voterStatus = await fetch('api/get_voter_status.php').then(res => res.json());
+                    if (voterStatus.success && voterStatus.voterName) {
+                        welcomeUserSpan.textContent = `Welcome, ${voterStatus.voterName}`;
+                    } else {
+                        welcomeUserSpan.textContent = `Welcome, Voter`; // Fallback
+                    }
+
+                    // First, check if the user has already voted
+                    if (voterStatus.success && voterStatus.hasVoted) {
+                        candidatesListDiv.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; background-color: #e6ffe6; border-radius: 8px; border: 1px solid #28a745;">
+                        <i class="fas fa-check-circle fa-3x" style="color: #28a745; margin-bottom: 1rem;"></i>
+                        <h2 style="color: #1a237e;">Thank You for Voting!</h2>
+                        <p style="font-size: 1.1rem; color: #555;">You have already cast your vote in this election.</p>
+                        <p style="margin-top: 1rem;"><a href="index.html" class="btn btn-primary">Go to Dashboard</a></p>
+                    </div>
+                `;
+                        reviewBtn.style.display = 'none'; // Hide review button
+                        return; // Stop further processing
+                    }
+
+                    // Then, check election status if the user hasn't voted yet
+                    const electionStatus = await fetch('api/get_election_status.php').then(res => res.json());
+
+                    if (!electionStatus.success || electionStatus.status !== 'ongoing') {
+                        candidatesListDiv.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; background-color: #fff3cd; border-radius: 8px; border: 1px solid #ffc107;">
+                        <i class="fas fa-info-circle fa-3x" style="color: #ffc107; margin-bottom: 1rem;"></i>
+                        <h2 style="color: #1a237e;">Voting Not Open</h2>
+                        <p style="font-size: 1.1rem; color: #555;">Voting is not currently open or has concluded. Please check back later.</p>
+                        <p style="margin-top: 1rem;"><a href="index.html" class="btn btn-secondary">Go to Dashboard</a></p>
+                    </div>
+                `;
+                        reviewBtn.style.display = 'none'; // Hide review button
+                        return;
+                    }
+
+                    // If election is ongoing and user hasn't voted, load candidates
+                    const candidatesData = await fetch('api/get_public_candidates.php').then(res => {
+                        if (!res.ok) throw new Error(`Server Error: ${res.status}`);
+                        return res.json();
+                    });
+
+                    if (candidatesData.success && Array.isArray(candidatesData.candidates)) {
+                        displayCandidates(candidatesData.candidates);
+                    } else {
+                        showError(candidatesData.message || 'Could not load candidate information.');
+                    }
+
+                } catch (error) {
+                    console.error('Initialization error:', error);
+                    showError('A critical error occurred. Please refresh or contact support.');
+                    reviewBtn.disabled = true;
+                }
+            }
+
+            function displayCandidates(candidates) {
+                candidatesListDiv.innerHTML = ''; // Clear loading message
+
+                if (candidates.length === 0) {
+                    candidatesListDiv.innerHTML = `
+                <p style="text-align: center; padding: 2rem;">
+                    No candidates available for voting at this time.
+                </p>
+            `;
+                    reviewBtn.disabled = true;
+                    return;
+                }
+
+                candidates.forEach(candidate => {
+                    const candidateHTML = `
+                <label class="candidate-option" for="candidate-${candidate.id}">
+                    <input type="radio" id="candidate-${candidate.id}" name="candidate" 
+                           value="${candidate.id}" data-name="${candidate.name}">
+                    <div class="candidate-info">
+                        <div class="candidate-details">
+                            <img src="${candidate.photo_path}" alt="Photo of ${candidate.name}" 
+                                 class="candidate-photo-ballot" onerror="this.src='https://via.placeholder.com/70'">
+                            <div>
+                                <div class="candidate-name">
+                                    <img src="${candidate.party_logo_path}" alt="${candidate.party} Logo" 
+                                         class="party-logo" onerror="this.style.display='none'">
+                                    ${candidate.name}
+                                </div>
+                                <div class="party-name">${candidate.party}</div>
+                            </div>
+                        </div>
+                    </div>
+                </label>
+            `;
+                    candidatesListDiv.insertAdjacentHTML('beforeend', candidateHTML);
+                });
+                reviewBtn.disabled = true; // Disable until a selection is made
+            }
+
+            function showError(message) {
+                candidatesListDiv.innerHTML = `
+            <div style="text-align: center; color: #dc3545; padding: 2rem; background-color: #f8d7da; border-radius: 8px; border: 1px solid #f5c6cb;">
+                <i class="fas fa-exclamation-triangle fa-2x" style="margin-bottom: 10px;"></i>
+                <p>${message}</p>
+                <button onclick="location.reload()" class="btn btn-primary" style="margin-top: 1rem;">
+                    <i class="fas fa-redo"></i> Try Again
+                </button>
+            </div>
+        `;
+                reviewBtn.disabled = true;
+            }
+
+            // --- Event Listeners (mostly unchanged, just ensure correct selectors) ---
+            ballotForm.addEventListener('change', (e) => {
+                if (e.target.type === 'radio' && e.target.name === 'candidate') {
+                    document.querySelectorAll('.candidate-option').forEach(label => {
+                        label.classList.remove('selected-label');
+                    });
+                    e.target.closest('label').classList.add('selected-label');
+                    reviewBtn.disabled = false;
+                    selectedCandidateName = e.target.dataset.name;
+                    selectedCandidateId = e.target.value;
+                }
+            });
+
+            reviewBtn.addEventListener('click', () => {
+                if (selectedCandidateName) {
+                    selectedCandidateEl.textContent = selectedCandidateName;
+                    modal.classList.add('active'); // Use class for modal
+                }
+            });
+
+            cancelBtn.addEventListener('click', () => {
+                modal.classList.remove('active');
+            });
+
+            confirmBtn.addEventListener('click', async() => { // Changed to async
+                if (!selectedCandidateId) return;
+
+                confirmBtn.innerHTML = '<span class="loading-spinner"></span> Submitting...';
+                confirmBtn.disabled = true;
+
+                const formData = new FormData();
+                formData.append('candidate_id', selectedCandidateId);
+
+                try {
+                    const res = await fetch('api/submit_vote.php', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    const data = await res.json();
+
+                    if (data.success) {
+                        // Redirect or show success message
+                        alert('Vote submitted successfully! Thank you for voting.');
+                        window.location.href = 'index.html'; // Or 'dashboard.html'
+                    } else {
+                        alert('Error: ' + data.message);
+                        // Reset button state
+                        confirmBtn.disabled = false;
+                        confirmBtn.innerHTML = '<i class="fas fa-check"></i> Confirm & Submit Vote';
+                        modal.classList.remove('active');
+                        // Re-initialize ballot to reflect new status (e.g., if "already voted" was the error)
+                        initializeBallot();
+                    }
+                } catch (error) {
+                    console.error('Vote submission failed:', error);
+                    alert('A network error occurred while submitting your vote. Please try again.');
+                    confirmBtn.disabled = false;
+                    confirmBtn.innerHTML = '<i class="fas fa-check"></i> Confirm & Submit Vote';
+                }
+            });
+
+            // Initialize the page by calling the new async function
+            initializeBallot();
+        });
+    </script>
+</body>
+
+</html>
